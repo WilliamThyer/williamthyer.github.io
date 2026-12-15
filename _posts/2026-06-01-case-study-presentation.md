@@ -55,8 +55,6 @@ At 10,000 annual refunds, your model would save the company $105,000. Can you se
 
 Using this framing _also_ gives you a good way to choose your threshold (don't just stick with default thresholds!). The model's break-even point is FDR × $45 = $15, so it's still a net positive as long as FDR < 33%. And if you want to dig deeper and start routing refunds intelligently (e.g. >$100 refunds skip the model and go straight to human customer support), this gives you a good starting point.
 
-![Line chart of net savings per 1,000 automated refunds. Savings fall from $15,000 at a 0% False Discovery Rate to $10,500 at 10%, break even at 33%, and turn negative beyond that](/images/case_study/breakeven.webp)
-
 **Presentation Tip:** My eyes will glaze over if you include a slide with screenshots of model evaluation tables and then begin to list the metrics. Lead with the business impact slide and put the full metric tables in a backup slide if you want!
 
 ## Follow-Ups and Implementation
