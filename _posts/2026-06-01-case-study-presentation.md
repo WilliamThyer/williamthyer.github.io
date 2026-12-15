@@ -10,14 +10,12 @@ tags:
 
 _This advice is my opinion only. It doesn't reflect my current or past employers._
 
-## Two Rules
+## Intro
+
+I've been an interviewer on a lot of take home case study presentations, and the best ones generally follow these two rules:
 
 1. Justify every decision using the business context.
 2. Explain how your work will make or save money.
-
-## Intro
-
-I've been an interviewer on a lot of take home case study presentations, and the best ones generally follow these two rules.
 
 Frame your entire presentation around the business problem. That will almost always include this question: "How will this project help make money or save money?" Everything else flows from this question. Describe the current state, why there's a problem, what you'll do to fix it, and the expected impact.
 
