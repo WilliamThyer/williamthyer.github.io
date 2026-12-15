@@ -72,13 +72,6 @@ social:
   # An array of links to social media profiles
 
 
-# Analytics
-analytics:
-  provider               :  "google" # false (default), "google", "google-universal", "custom"
-  google:
-    tracking_id          : "G-2WET9X8ZVB"
-
-
 # Site Author
 author:
   name             : "William Thyer, PhD"
