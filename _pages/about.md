@@ -10,7 +10,7 @@ redirect_from:
   - /terms/
 ---
 
-I’m William Thyer, I work remotely as a data scientist in Chicago, IL. I have 9 years of experience solving difficult problems with data and maching learning. I earned my PhD in Neuroscience from the University of Chicago in 2023. I like cognitive science, bicycles, urbanism, and I'm learning Spanish.
+I’m William Thyer, a senior data scientist at [DuckDuckGo](https://duckduckgo.com/), working remotely from Chicago, IL. I have 9 years of experience solving difficult problems with data and machine learning. I earned my PhD in Neuroscience from the University of Chicago in 2023. I like cognitive science, bicycles, urbanism, and I'm learning Spanish.
 
 At [Cohere Health](https://www.coherehealth.com/) I built, deployed, and monitored ML and LLM systems to automate prior authorization decisions. Those models have approved hundreds of thousands of prior auth requests, and extracted information from hundreds of thousands of clinical documents.
 
