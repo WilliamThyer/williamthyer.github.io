@@ -1,3 +1,5 @@
-This is the personal web site of William Thyer.
+# williamthyer.com
 
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+A small Jekyll site, hosted on GitHub Pages. No theme and no JavaScript.
+
+Run it locally with `bundle exec jekyll serve`. To write a post, add a Markdown file with a `title` to `_posts/`. All the styling is in `assets/style.css`.
