@@ -7,6 +7,7 @@ redirect_from:
   - /about/
   - /home/
   - /home.html
+  - /terms/
 ---
 
 I’m William Thyer, I work remotely as a data scientist in Chicago, IL. I have 9 years of experience solving difficult problems with data and maching learning. I earned my PhD in Neuroscience from the University of Chicago in 2023. I like cognitive science, bicycles, urbanism, and I'm learning Spanish.
