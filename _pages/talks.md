@@ -15,12 +15,12 @@ Virtual Working Memory Symposium
 # Posters<br/>
 ### 2020<br/>
 *Decoding Feature-Independent Visual Working Memory Load from Human EEG*<br/>
-[Poster](http://williamthyer.github.io/files/thyer_vss_2020.pdf)<br/>
+[Poster](/files/thyer_vss_2020.pdf)<br/>
 Vision Science Society Conference
 
 ### 2019<br/>
 *Multivariate Decoding of Visual Working Memory Load from the Human EEG Signal*<br/>
-[Poster](http://williamthyer.github.io/files/Thyer_SfN_2019.pdf)<br/>
+[Poster](/files/Thyer_SfN_2019.pdf)<br/>
 Society for Neuroscience Conference
 
 *Decoding Feature-Independent Visual Working Memory Load from Human EEG*<br/>

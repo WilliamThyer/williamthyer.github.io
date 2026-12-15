@@ -12,7 +12,7 @@ Here's some advice if you're considering moving into data science during a psych
 
 ## 1. Learn fundamentals of programming, statistics, and data science.
 
-Learn Python or R, _and probably not_ Matlab. I see way fewer positions that mention Matlab compared to R and especially Python. Take online courses in machine learning and statistics. I highly recommend [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/) if you have no CS background, like me. _Don't_ start with deep learning and neural networks. Make sure you understand data science and machine learning fundamentals very well before moving onto deep learning. If you do, I like the [fastai course](https://course.fast.ai/). And check out some of my other recommended [Courses & Textbooks](https://williamthyer.github.io/posts/2022/3/useful_resources/#courses--textbooks).
+Learn Python or R, _and probably not_ Matlab. I see way fewer positions that mention Matlab compared to R and especially Python. Take online courses in machine learning and statistics. I highly recommend [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/) if you have no CS background, like me. _Don't_ start with deep learning and neural networks. Make sure you understand data science and machine learning fundamentals very well before moving onto deep learning. If you do, I like the [fastai course](https://course.fast.ai/). And check out some of my other recommended [Courses & Textbooks](/posts/2022/3/useful_resources/#courses--textbooks).
 
 ## 2. Do data science.
 
@@ -24,7 +24,7 @@ Tell your PI/advisor that you're considering doing a summer internship. Some adv
 
 ## 4. Apply to internships.
 
-Aim to do at least 1 summer internship during your PhD. 2 even is better. Ideally between your 3rd & 4th, and 4th & 5th years. Apply to lots of internships. I think I applied to over 50. Use job posting sites like [Indeed](indeed.com) or Google Jobs. Check Twitter (search "PhD Internship", "PhD Data Internship", etc.). Ask friends and collaborators who you know went into industry. Connections might be extremely important because, honestly, it can be difficult to convince recruiters that a psychology PhD student would make a data scientist.
+Aim to do at least 1 summer internship during your PhD. 2 even is better. Ideally between your 3rd & 4th, and 4th & 5th years. Apply to lots of internships. I think I applied to over 50. Use job posting sites like [Indeed](https://www.indeed.com) or Google Jobs. Check Twitter (search "PhD Internship", "PhD Data Internship", etc.). Ask friends and collaborators who you know went into industry. Connections might be extremely important because, honestly, it can be difficult to convince recruiters that a psychology PhD student would make a data scientist.
 
 ## 5. Do your internships.
 

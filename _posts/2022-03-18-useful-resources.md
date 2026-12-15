@@ -55,11 +55,11 @@ Frank E Harrell Jr's blog. Professor of Biostatistics at Vanderbilt Medicine. Ju
 ### [What candidates can and cannot control in their job hunt](https://ericmjl.github.io/blog/2021/11/28/what-candidates-can-and-cannot-control-in-their-job-hunt/) 
 ### [Advice for Applying to Data Science Jobs](https://hookedondata.org/advice-for-applying-to-data-science-jobs/)  
 ### [Advice for PhD Students Thinking about Data Science Internships](https://colinquirk.com/internship-advice/)  
-### [How to become a data scientist as a psychology/neuroscience PhD student](https://williamthyer.github.io/posts/2022/1/phd_to_data_science/)  
+### [How to become a data scientist as a psychology/neuroscience PhD student](/posts/2022/1/phd_to_data_science/)  
 
 ## Posts & Articles
 ### [Continuity of Splines video](https://www.youtube.com/watch?v=jvPPXbo87ds)
-### [Why AI is Harder than We Think](http://williamthyer.github.io/files/mitchel_ai_preprint.pdf)
+### [Why AI is Harder than We Think](/files/mitchel_ai_preprint.pdf)
 ### [What’s the deal with “brainwaves”?](https://yohanjohn.com/neurologism/whats-the-deal-with-brainwaves)  
 ### [The Scaling Hypothesis](https://www.gwern.net/Scaling-hypothesis)  
 ### [Fizz Buzz in TensorFlow](https://joelgrus.com/2016/05/23/fizz-buzz-in-tensorflow/)  
