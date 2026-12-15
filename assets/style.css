@@ -64,12 +64,19 @@ nav a { text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 nav .name { margin-right: auto; color: var(--text); font-weight: 700; }
 
-footer {
-  margin-top: 4rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
+footer { margin-top: 4rem; color: var(--muted); font-size: 0.85rem; }
+footer a { color: inherit; }
+
+/* Hover over the footer and the bike rides along the line */
+.road { overflow: hidden; border-bottom: 1px solid var(--line); }
+.bike svg { display: block; }
+.bike, .wheel { transition: transform 3s ease-in-out; }
+.wheel { transform-box: fill-box; transform-origin: center; }
+footer:hover .bike { transform: translateX(calc(100% - 48px)); }
+footer:hover .wheel { transform: rotate(1440deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  footer:hover .bike, footer:hover .wheel { transform: none; }
 }
 
 /* Posts */

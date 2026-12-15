@@ -21,3 +21,7 @@ I'm a senior data scientist at [DuckDuckGo](https://duckduckgo.com/), working re
 - [Vorpal](/posts/2022/1/heuristic_ai/): a fighting game in Python with an AI that beats me almost half the time.
 - [Generative line art](/posts/2020/11/locations_of_lines/): an interactive Bokeh app inspired by Sol LeWitt.
 - [EEG weight visualization](/posts/2020/10/eeg_coef_plotting/): animated scalp maps of what a model pays attention to.
+
+## Recent posts
+
+{% include post-list.html limit=5 %}
