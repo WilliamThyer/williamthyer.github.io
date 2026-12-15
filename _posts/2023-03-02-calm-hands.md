@@ -9,7 +9,7 @@ tags:
   - python
 ---
 
-<img src="https://williamthyer.github.io/images/calm-hands/app_demo.gif" alt="drawing" width="800"/>
+<video src="/images/calm-hands/app_demo.mp4" poster="/images/calm-hands/app_demo.jpg" width="960" height="400" autoplay loop muted playsinline aria-label="Calm Hands app: webcam feed beside a live plot of nail-biting predictions"></video>
 
 Calm Hands helps the user reduce nail-biting during computer use. It provides realtime feedback about nail-biting habits using a deep neural net that monitors images from your webcam stream. This process is entirely local and images are never saved. Feedback is provided through audio and visual cues to alert you of when you are biting your nails. Realtime data visualization is provided as well. Check out the [full repo here](https://github.com/WilliamThyer/calm-hands).
 
@@ -29,8 +29,6 @@ cam = Cam()
 cam.write_frame_stream(length = 60, wait = .5, path = 'frames/biting')
 ```
 
-![](https://williamthyer.github.io/images/calm-hands/biting.png)
-
 ### Step 2. Train the image classifier in Google Colab with fastai
 
 I trained an `edgenext_small` model (imported from the `timm` library) using `fastai`. I used the proven method of finetuning a pretrained image classifier on this specific task.
@@ -40,11 +38,11 @@ learn = vision_learner(dls, 'edgenext_small', metrics=error_rate)
 learn.fine_tune(3,base_lr = .001)
 ```
 
-![](https://williamthyer.github.io/images/calm-hands/model_training.png)
+![Training log: error rate falls from 9.2% to 7.1%](/images/calm-hands/model_training.webp)
 
 With ~1000 images and 3 cycles of training, I was at >90% accuracy. But I found there were specific positions and angles that the model was getting wrong.
 
-![](https://williamthyer.github.io/images/calm-hands/mispreds.png)
+![Four photos the model labelled wrongly](/images/calm-hands/mispreds.webp)
 
 ### Step 3. Collecting more data based on model mistakes
 
@@ -80,4 +78,4 @@ I used `tkinter` and `customtkinter` to create the GUI for the app. It displays 
 
 Creating the GUI was much more complicated than I thought. I've never really created a user interface before, and getting all of the positioning and callbacks working correctly took a while. Also, getting the plot to update smoothly and correctly took a lot of effort. But I think the final product looks and functions well!
 
-<img src="https://williamthyer.github.io/images/calm-hands/app_demo.gif" alt="drawing" width="800"/>
+<video src="/images/calm-hands/app_demo.mp4" poster="/images/calm-hands/app_demo.jpg" width="960" height="400" autoplay loop muted playsinline aria-label="Calm Hands app: webcam feed beside a live plot of nail-biting predictions"></video>

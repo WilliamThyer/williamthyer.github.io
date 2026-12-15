@@ -12,7 +12,7 @@ I created a 1v1 fighting game in Python using [PyGame](https://www.pygame.org/wi
 
 How do you program a character in a video game to make reasonable decisions automatically? A common method is to use [heuristics](https://optimization.mccormick.northwestern.edu/index.php/Heuristic_algorithms). This allowa you to break down complex problems into simple decisions. They may not provide optimal solutions, but they are often fast and easy to understand. Both of these features are useful for developing a competitive enemy in a fighting game.
 
-<img src="https://williamthyer.github.io/images/heuristics_ai/heuristic.gif" alt="drawing" width="600"/>
+<video src="/images/heuristics_ai/heuristic.mp4" poster="/images/heuristics_ai/heuristic.jpg" width="960" height="540" autoplay loop muted playsinline aria-label="A player fighting the heuristic AI"></video>
 
 ## Developing the game
 
@@ -26,7 +26,7 @@ I choose [PyGame](https://www.pygame.org/wiki/about) to develop the game because
 
 The main game loop basically consists of getting player input, updating the state of the game, and then drawing everything onscreen. If your game runs at 60 frames per second, that loop happens every 1.67 milliseconds. So for my game, each loop must get the input from the players (human or AI), update the game state (collisions, damage, etc.), and then draw everything on the screen (the background, characters, weapons, health, and stamina).
 
-![](https://williamthyer.github.io/images/heuristics_ai/game_loop.png)
+![Game loop: get player input, update game state, draw game, repeat](/images/heuristics_ai/game_loop.webp)
 
 I won't go into too much detail about the code itself, but you can check out the full [github repo here](https://github.com/WilliamThyer/Vorpal). There were a lot of interesting challenges I faced during development. Player collisions, scaling the game to different screen sizes, and dashing and jumping physics all required a lot of planning and trial and error.
 
@@ -36,7 +36,7 @@ The game is a basic fighting game. Two characters with 5 health face off against
 
 Each character can strike with a sword, block with a shield, jump, and dash. They have 5 health, and 5 stamina. Each action costs a stamina and stamina slowly regenerates. Successfully blocking an attack causes the attacker to lose all of their stamina. This system provides more than enough for a complex game that's still tractable for me to develop myself.
 
-<img src="https://williamthyer.github.io/images/heuristics_ai/actions.gif" alt="drawing" width="600"/>
+<video src="/images/heuristics_ai/actions.mp4" poster="/images/heuristics_ai/actions.jpg" width="960" height="492" autoplay loop muted playsinline aria-label="The four actions: sword, shield, dash and down strike"></video>
 
 ## Developing the AI
 
@@ -45,13 +45,13 @@ Now that I had the game developed, I could work on the AI. I modified the code w
 ### Random input 
 I wanted to create a baseline system to compare any progress with. My first iteration was as simple as it gets. Every frame, the `AIEnemy` class returns one random input out of the possible inputs (move left, move right, jump, sword strike, sword strike downwards, and shield). This results in a gittering mess. Because left and right are equally likely, it tends to just move back and forth while occassionaly striking, shielding, and jumping.
 
-<img src="https://williamthyer.github.io/images/heuristics_ai/random_input.gif" alt="drawing" width="600"/>
+<video src="/images/heuristics_ai/random_input.mp4" poster="/images/heuristics_ai/random_input.jpg" width="960" height="540" autoplay loop muted playsinline aria-label="An AI choosing random inputs jitters in place"></video>
 
 ### Random sequence
 
 A slightly more sophisticated approach would be to create sequences of movements. During the `AIEnemy` initialization, a series of sequences are created: `walk right`, `walk left`, `jump right`, `jump left`, `sword`, `shield`, `jump left downwards strike`, and `jump right downwards strike`. Each of these sequences provides somewhere from 1 to 10 frames of input. Even though the sequences are still randomly chosen, it is somewhat more coherent. 
 
-<img src="https://williamthyer.github.io/images/heuristics_ai/random_sequence.gif" alt="drawing" width="600"/>
+<video src="/images/heuristics_ai/random_sequence.mp4" poster="/images/heuristics_ai/random_sequence.jpg" width="960" height="540" autoplay loop muted playsinline aria-label="An AI choosing random sequences moves more coherently"></video>
 
 ### Heuristics
 
@@ -68,7 +68,7 @@ Sometimes, a decision has to be made immediately. That includes blocking a strik
 
 This drastically increased the reactivity of the AI. Between the randomness and the sequence breaking, the `EnemyAI` had become a seriously tough opponent. By this point, I was losing a significant portion of the fights. And not only that, but it was making reasonable decisions that seemed almost human. That seemed like the gold standard of a good AI opponent.
 
-<img src="https://williamthyer.github.io/images/heuristics_ai/heuristic.gif" alt="drawing" width="600"/>
+<video src="/images/heuristics_ai/heuristic.mp4" poster="/images/heuristics_ai/heuristic.jpg" width="960" height="540" autoplay loop muted playsinline aria-label="A player fighting the heuristic AI"></video>
 
 ## Future directions
 

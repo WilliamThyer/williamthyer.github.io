@@ -34,7 +34,7 @@ plt.scatter(0,1.3,marker='^',s=750, facecolors='none',edgecolors='k') # plotting
 plt.ylim(-1.5,1.75)
 plt.axis('off')
 ```
-![](https://williamthyer.github.io/images/eeg_coef_plotting/coef_scatter.png)
+![Electrode positions on a top-down head outline, shaded by model weight](/images/eeg_coef_plotting/coef_scatter.webp)
 
 For this plot, imagine you are looking down at the top of someone's head (the triangle is my attempt at a nose). These points are where the electrodes are placed. You can see how sparse the electrode array is. I will use scipy.interpolate.griddata to interpolate the data between the electrodes for better visualization.
 
@@ -53,7 +53,7 @@ The above code calculates the actual interpolation. I will stick this in a funct
 create_frame(i_timepoint=48, coefs=coefs, timepoints=timepoints,chan_locs_x=chan_locs_x,chan_locs_y=chan_locs_y)
 ```
 
-![](https://williamthyer.github.io/images/eeg_coef_plotting/interp.png)
+![Coefficients interpolated across the scalp at 280 ms, strongest at the back of the head](/images/eeg_coef_plotting/interp.webp)
 
 This is the same information as the previous plot, but it's much easier to visualize. It's clear that electrodes in the back of the head have higher coefficients than the rest. It's worth noting that the electrode voltages were z-scored before the model was trained. This allows me to interpret these weights since the electrode voltages have the same scale.
 
@@ -74,7 +74,7 @@ ani.save('coef.gif',writer=writer)
 
 I opted to use Pillow just because I already had it installed. I tested a few frames-per-second and decided 5 was good. Then, I passed the `writer` to `ani` and saved the gif as "coef.gif". Here is the final result below.
 
-![](https://williamthyer.github.io/images/eeg_coef_plotting/coef.gif)
+<video src="/images/eeg_coef_plotting/coef.mp4" poster="/images/eeg_coef_plotting/coef.jpg" width="720" height="720" autoplay loop muted playsinline aria-label="Animation of scalp coefficients changing over time"></video>
 
 This is an interesting way of assessing my model. It allows me to see which regions of electrodes contribute to the model's predictions the most at each timepoint. The coefficients are scattered before 0 ms because that is actually before the participant evens sees the memory array. Around 150 ms I can see that rear electrodes are very heavily weighted. Then after around 400 ms this pattern becomes much more distributed.
 

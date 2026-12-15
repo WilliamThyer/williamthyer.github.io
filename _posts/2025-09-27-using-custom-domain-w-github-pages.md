@@ -34,12 +34,12 @@ Target: your_current_github_page.github.io
 Proxy status: Proxied (orange cloud)  
 ```
 
-<img src="https://williamthyer.github.io/images/custom_domain/dns_management.png" alt="drawing" width="800"/>
+![Cloudflare DNS page with two proxied CNAME records](/images/custom_domain/dns_management.webp)
 
 ## Step 3. Create CNAME file in repo
 Create a file called `CNAME`. All it contains is the name of your domain. In my case, it was "williamthyer.com".
 
-<img src="https://williamthyer.github.io/images/custom_domain/dns_check_successful.png" alt="drawing" width="800"/>
+![GitHub Pages custom domain setting reading "DNS check successful"](/images/custom_domain/dns_check_successful.webp)
 
 ## Step 4. Add the custom domain to your Github repo
 Go to your website repo > `Settings`. Under `Code and automation` go to `Pages`. Under `Custom domain`, add your domain. Wait for the green checkmark that says "DNS check successful"

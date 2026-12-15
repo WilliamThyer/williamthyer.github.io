@@ -10,7 +10,7 @@ tags:
 
 I've commuted by bicycle for over 6 years. After moving to Chicago for graduate school, I quickly came to appreciate the dedicated lakefront bike trail. Bike trails and bike lanes make commuting much safer and more enjoyable. However, some cities do a better job than others at building this infrastructure. The goal of this project is to visualize cycleway networks and find the most and least bikeable US cities. Check out the [Github repo here](https://github.com/WilliamThyer/bike_networks)!
 
-![](https://williamthyer.github.io/images/bike_networks/best_worst_cities.png)
+![Cycleway maps of the top three cities (San Jose, Seattle, San Francisco) and bottom three (Las Vegas, El Paso, Dallas)](/images/bike_networks/best_worst_cities.webp)
 
 As a quick side note, I'm not an urban planning researcher or spatial scientist! I'm getting my PhD in Psychology right now. But as a cyclist and data scientist, this seemed like a really interesting problem to tackle in Python. For information from a more reputable source, checkout [People for Bikes](https://www.peopleforbikes.org/) who do some interesting work on ranking cities' bikeability. 
 
@@ -30,7 +30,7 @@ ox.plot_graph(
 	edge_color='dimgrey')
 ```
 
-![](https://williamthyer.github.io/images/bike_networks/roads.png)
+![Map of every public road in Chicago](/images/bike_networks/roads.webp)
 
 When I first saw this map it really hit me how powerful this database is and how user-friendly OSMnx is. The next challenge was to query for bike infrastructure. It's a bit more complicated, because I wanted dedicated bike trails as well as bike lanes (collectively referred to as cycleways). This [Github thread](https://github.com/gboeing/osmnx/issues/151) gave me the answer:
 
@@ -66,7 +66,7 @@ ox.plot_graph(
 	edge_color='limegreen')
 ```
 
-![](https://williamthyer.github.io/images/bike_networks/cycleways.png)
+![Map of Chicago cycleways in green over the city footprint](/images/bike_networks/cycleways.webp)
 
 Awesome! All of the query code went into one function called `get_city`. I also made a function called `plot_cycleways` that handles all of the plotting. Here's what that looks like in action:
 
@@ -83,7 +83,7 @@ fig,ax = plot_cycleways(
 	city_area=city_area)
 ```
 
-![](https://williamthyer.github.io/images/bike_networks/no_ratio.png)
+![Map of Chicago cycleways in green over its roads in grey](/images/bike_networks/no_ratio.webp)
 
 ## The Best and Worst Bike Cities
 My next goal was to find the best and worst bike infrastructures in major U.S. cities. I'm sure there are a lot of interesting network connectivity analyses I could use to quantify the quality of cycleway network, but I won't attempt those for now.
@@ -118,14 +118,14 @@ fig,ax = plot_cycleways(
 	road_cycleway_ratio=road_cycleway_ratio)
 ```
 
-![](https://williamthyer.github.io/images/bike_networks/Chicago,&#32;IL.png)
+![Cycleway map of Chicago, road to cycleway ratio 12:1](/images/bike_networks/chicago.webp)
 
 To compare cities, it's just a matter of inputting the city name and running it through the pipeline. So I decided to start with the top 30 most populous cities in the U.S. Using my road-to-cycleway ratio, here's the top and bottom 3 cities! It's not looking good for Texas (although Austin, TX was a close 4th best city).
 
-![](https://williamthyer.github.io/images/bike_networks/best_worst_cities.png)
+![Cycleway maps of the top three cities (San Jose, Seattle, San Francisco) and bottom three (Las Vegas, El Paso, Dallas)](/images/bike_networks/best_worst_cities.webp)
 
 It looks like my road-to-cycleway ratio is measuring something valid because San Francisco and Seattle are both well-known for their bike culture. And Texas is a very car-oriented state with huge sprawling cities. And as a point of comparison, here's probably the most famous bike city in the world:
-![](https://williamthyer.github.io/images/bike_networks/Amsterdam,&#32;Netherlands.png)
+![Cycleway map of Amsterdam, road to cycleway ratio 2:1](/images/bike_networks/amsterdam.webp)
 
 ## What I Learned
 This was an interesting foray into visual story-telling with data visualization. Maps can contain so much information while still being simple to read. Every city map is unique and I had a lot of fun trying out the analysis on different cities. Unfortunately, OSM doesn't appear to have information about every city (especially those outside of North America and Europe).
@@ -135,8 +135,8 @@ I was thrilled that I came up with an idea that was really interesting to me, an
 As I mentioned earlier, there is a whole world of network analyses being applied to maps. It's an area I'm very intrigued by, but I think this was a great first step. I would also like to include more physical geography in the maps such as bodies of water and green spaces. I'll leave that for a future project.
 
 Here's a bunch of other example maps from the top 30 most populous U.S. cities. And here's a [complete collection](https://github.com/WilliamThyer/bike_networks/tree/master/examples/pdf) of maps I've generated.
-![](https://williamthyer.github.io/images/bike_networks/Austin,&#32;TX.png)
-![](https://williamthyer.github.io/images/bike_networks/New,&#32;York&#32;City,&#32;NY.png)
-![](https://williamthyer.github.io/images/bike_networks/Portland,&#32;OR.png)
-![](https://williamthyer.github.io/images/bike_networks/Los&#32;Angeles,&#32;CA.png)
-![](https://williamthyer.github.io/images/bike_networks/El&#32;Paso,&#32;TX.png)
+![Cycleway map of Austin, road to cycleway ratio 7:1](/images/bike_networks/austin.webp)
+![Cycleway map of New York City, road to cycleway ratio 13:1](/images/bike_networks/new_york.webp)
+![Cycleway map of Portland, road to cycleway ratio 7:1](/images/bike_networks/portland.webp)
+![Cycleway map of Los Angeles, road to cycleway ratio 14:1](/images/bike_networks/los_angeles.webp)
+![Cycleway map of El Paso, road to cycleway ratio 57:1](/images/bike_networks/el_paso.webp)

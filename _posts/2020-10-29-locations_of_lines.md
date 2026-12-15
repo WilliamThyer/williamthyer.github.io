@@ -12,7 +12,7 @@ I created an interactive generative line art creator in Python with the Bokeh li
 
 Bokeh is great because it allows you to create D3 style interactive plots within Python. So this was a great opportunity to try out the library and get a little creative with Numpy arrays. Before I get into the code, I'll show the final result:
 
-![](https://williamthyer.github.io/images/locations_of_lines/locations_of_lines.gif)
+<video src="/images/locations_of_lines/locations_of_lines.mp4" poster="/images/locations_of_lines/locations_of_lines.jpg" width="600" height="374" autoplay loop muted playsinline aria-label="Sliders changing the length, gap, thickness and density of a grid of lines"></video>
 
 I wanted to be able to modify several aspects of the plot in real time: line length and gap length, line width, row and column density, and the line colors. Updating some of these parameters requires different things happening in the backend. For example, changing line thickness is trivial, but changing line length involves completely modifying the underlying data that is being plotted. This post will outline how it all works. If you want to check out the full code, here's the [repo](https://github.com/WilliamThyer/locations_of_lines). The code here differs slightly from the repo since this is just to communicate the basic ideas.
 
@@ -88,7 +88,7 @@ horizontal_lines = plot.multi_line(xs = 'horizontal_lines_xs', ys='horizontal_li
 vertical_lines = plot.multi_line(xs = 'vertical_lines_xs', ys='vertical_lines_ys',source=vertical_source,line_width=1,color='black')
 
 ```
-![](https://williamthyer.github.io/images/locations_of_lines/01.png)
+![Default plot: a dense grid of broken black lines](/images/locations_of_lines/01.webp)
 
 Alright, here's our default plot! Looks a bit like the original artwork I saw by Sol LeWitt. Now to make it interactive!
 
@@ -158,15 +158,15 @@ Then in the terminal. This opens the interactive plot in your default browser.
 cd ...\locations_of_lines
 bokeh server --show locations_of_lines.py
 ```
-![](https://williamthyer.github.io/images/locations_of_lines/locations_of_lines.gif)
+<video src="/images/locations_of_lines/locations_of_lines.mp4" poster="/images/locations_of_lines/locations_of_lines.jpg" width="600" height="374" autoplay loop muted playsinline aria-label="Sliders changing the length, gap, thickness and density of a grid of lines"></video>
 
 This was a really fun project. I haven't ever created an interactive plot before, so this was exciting. I love the idea of using interactive plots to aid in data exploration and model interpretation, so this is a skill I was happy to work on. It also reaffirmed my love of Numpy. The plot would be laggy if I couldn't update the data over and over extremely quickly, and Numpy made that really easy.
 
 I actually had fun messing around with the app for a while. Here are a few examples of artworks I was able to make with it:
 
-![](https://williamthyer.github.io/images/locations_of_lines/05.png)
-![](https://williamthyer.github.io/images/locations_of_lines/06.png)
-![](https://williamthyer.github.io/images/locations_of_lines/07.png)
-![](https://williamthyer.github.io/images/locations_of_lines/04.png)
-![](https://williamthyer.github.io/images/locations_of_lines/02.png)
-![](https://williamthyer.github.io/images/locations_of_lines/03.png)
+![Sparse, thin black lines](/images/locations_of_lines/05.webp)
+![Thick red and black lines that nearly fill the frame](/images/locations_of_lines/06.webp)
+![Dense cyan lines](/images/locations_of_lines/07.webp)
+![Magenta columns crossed by thick black rows](/images/locations_of_lines/04.webp)
+![Thin dark red columns over pale rows](/images/locations_of_lines/02.webp)
+![Green columns crossed by blue rows](/images/locations_of_lines/03.webp)
