@@ -13,7 +13,7 @@ redirect_from:
 
 <img class="photo" src="/images/profile.webp" alt="William Thyer" width="140" height="140">
 
-I'm a senior data scientist at [DuckDuckGo](https://duckduckgo.com/), working remotely from Chicago. Before that, I built, deployed, and monitored ML and LLM systems at [Cohere Health](https://www.coherehealth.com/) to automate prior authorization decisions. Those models have approved hundreds of thousands of requests. I earned my PhD in neuroscience from the University of Chicago in 2023, where I used machine learning and EEG to study working memory in the [Awh/Vogel Lab](https://awhvogellab.com/). I like cognitive science, bicycles, and urbanism, and I'm learning Spanish.
+I'm a senior data scientist at [DuckDuckGo](https://duckduckgo.com/), working remotely from Chicago. Previously, I built, deployed, and monitored ML and LLM systems at [Cohere Health](https://www.coherehealth.com/) to automate prior authorization decisions. Those models have approved hundreds of thousands of requests. I earned my PhD in neuroscience from the University of Chicago in 2023, where I used machine learning and EEG to study working memory in the [Awh/Vogel Lab](https://awhvogellab.com/). I like cognitive science, bicycles, and urbanism, and I'm learning Spanish.
 
 ## Projects
 
