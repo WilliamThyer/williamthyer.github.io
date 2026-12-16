@@ -6,6 +6,9 @@ timezone: America/Los_Angeles
 author:
   name: William Thyer
 
+# GoatCounter site code, the part before .goatcounter.com. Leave empty to turn visit counting off.
+goatcounter: williamthyer
+
 # Posts set their own permalink; this is the pattern for new ones.
 permalink: /posts/:year/:i_month/:title/
 
