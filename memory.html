@@ -1,0 +1,60 @@
+---
+title: How many objects can you hold in working memory?
+description: A 2 minute test of your visual working memory.
+permalink: /wm_capacity/
+---
+<style>
+#board { position: relative; aspect-ratio: 4 / 3; margin: 1rem 0; border-radius: 4px; background: #808080; }
+#board::after { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; color: #000; font-size: 1.5rem; pointer-events: none; }
+#board.idle::after { content: none; }
+#board button { position: absolute; height: 10%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 0; transform: translate(-50%, -50%); }
+#board button:enabled { cursor: pointer; }
+#board > button::before { content: ""; position: absolute; inset: -8px; }
+#board button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#board button.changed { outline: 3px solid #000; outline-offset: 4px; }
+#panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.75rem; padding: 1rem; color: #000; text-align: center; }
+#panel p { margin: 0; }
+#panel .k { font-size: 3rem; font-weight: 700; line-height: 1; }
+#board #panel button { position: relative; height: auto; aspect-ratio: auto; transform: none; padding: 0.5rem 1rem; border-radius: 4px; background: #000; color: #fff; font: inherit; font-size: 1rem; }
+#panel div { display: flex; gap: 1.5rem; }
+#board #panel div button { background: none; color: #000; padding: 0; text-decoration: underline; }
+@media (max-width: 30rem) { #board { aspect-ratio: 1; } }
+#status { min-height: 1.6em; text-align: center; color: var(--muted); }
+</style>
+
+<h1>How many objects can you hold in working memory?</h1>
+
+<p>Working memory (WM) is the system that allows you to hold information in mind for a few seconds while you're using it. It has a <em>very</em> limited capacity: usually only 3-4 objects! And it's actually pretty easy to measure your own WM capacity.</p>
+
+<p>Below is a quick version of a task that's used to measure it. 6 colored squares appear for 250 milliseconds, then disappear for a second. When they come back, one of them has changed color. Your job is to click the square that changed. If you don't know, just guess (the scoring accounts for guesses). After 30 trials (~2 minutes) we can estimate your WM capacity. Or you can skip the task and just read on to learn more.</p>
+
+<div id="board" class="idle"><div id="panel"><noscript>This test needs JavaScript.</noscript></div></div>
+<p id="status" role="status"></p>
+
+<h2>Wait, isn't WM capacity 7±2?</h2>
+
+<p>You might be surprised to hear that WM capacity is 3-4 objects. If you took an intro psych class and did a section on memory, you probably remember WM (or short-term memory, same thing) capacity being 7±2. That number is how many digits people can repeat back to you in order. It comes from <a href="https://doi.org/10.1037/h0043158">George Miller's 1956 paper</a>.</p>
+
+<p><em>However</em>, it's pretty easy to cheat that kind of task. You can just repeat the numbers in your head (using your "phonological loop"). Or you can group them together into easier to remember "chunks". You can probably remember 121-35-87. It's 7 digits, but by grouping them together into 3 objects, it's easier to hold in WM. Because of these tricks, 7±2 is an overestimate. If you prevent people from using them, WM capacity for digits looks more like <a href="https://doi.org/10.1017/S0140525X01003922">3 or 4</a>!</p>
+
+<p>Preventing tricks is also important when measuring WM capacity for visual objects. That's why the squares in the task from before are only presented for 250 ms. It's so fast that you don't have time to name the 6 colors in your head. And the colors are randomly placed so it's tough to group them together. Since 1997, people have been running versions of tasks where you remember colored squares (or oriented bars, etc.), and they keep finding people can remember 3 or 4 items.</p>
+
+<p>What is the nature of this capacity? That's an ongoing source of debate in the field. Many think you have a fixed number of slots for storing "items" or "objects", others think it's more like a continuous pool of memory that gets spread out as you remember more information.</p>
+
+<h2>Does WM capacity matter?</h2>
+
+<p>Yes, it is a central aspect of your cognitive functioning! People who can hold more objects in WM tend to do better on tests of fluid intelligence. <a href="https://doi.org/10.3758/17.5.673">One study</a> found a correlation of 0.66 between WM capacity and fluid intelligence. In case you don't have context, a reliable correlation that strong is pretty rare in psychology. <em>Unfortunately</em>, you can't really train your WM to increase your capacity. <a href="https://doi.org/10.1177/1745691616635612">Practicing WM tasks</a> might make you better at WM tasks, but those improvements don't generalize to anything else.</p>
+
+<h2>How the task works</h2>
+
+<p>This task is called <em>change localization</em>, and this version is based on <a href="https://doi.org/10.3758/s13414-022-02586-0">Zhao, Vogel, and Awh (2022)</a>, which came out of the lab where I did my PhD. Your score is called <em>K</em>, and it's an estimate of how many squares you can hold in mind:</p>
+
+<p>K = N × (N × accuracy − 1) ÷ (N − 1)</p>
+
+<p>N is the number of squares presented in the task: 6. Accuracy is the percent of trials where you correctly identified the changed square. So if you click randomly, you'll get about 1 in 6 correct, and your K will come out to ~0. In the 2022 paper, people picked the right square 58.6% of the time, which results in a K of ~3.0!</p>
+
+<p>I'll note that they had everyone do 240 trials. If you only do 30, your estimate will be pretty rough. Do another 30 (or more) and the 95% confidence interval will shrink.</p>
+
+<p>Your answers aren't saved or linked to you in any way. The result doesn't leave your browser.</p>
+
+<script src="/assets/memory.js"></script>
