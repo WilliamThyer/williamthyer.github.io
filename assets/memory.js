@@ -134,7 +134,7 @@
   }
 
   function showResult() {
-    status.textContent = `You caught ${hits} of ${total} changes.`;
+    status.textContent = '';
     const k = capacity(hits / total).toFixed(1);
     const [low, high] = range(hits, total);
     compare(capacity(hits / total), low, high);
@@ -155,18 +155,18 @@
     const bins = Array(12).fill(0);
     scores.forEach(s => bins[Math.min(11, Math.floor(s * 2))]++);
     const x = s => 44 + s * 58, y = people => 180 - people * 6;
-    const side = k < 0.5 ? 'start' : k > 5.5 ? 'end' : 'middle';
-    const bars = bins.map((people, i) => people && `<rect x="${x(i / 2) + 1}" y="${y(people)}" width="27" height="${people * 6}"><title>${people} ${people === 1 ? 'person' : 'people'} from ${(i / 2).toFixed(1)} to ${((i + 1) / 2).toFixed(1)}</title></rect>`);
+    const label = Math.min(325, Math.max(75, x(k))); // Keep the label inside the chart.
+    const bars = bins.map((people, i) => people && `<rect x="${x(i / 2) + 1}" y="${y(people)}" width="27" height="${people * 6}"><title>${people} ${people === 1 ? 'participant' : 'participants'} from ${(i / 2).toFixed(1)} to ${((i + 1) / 2).toFixed(1)}</title></rect>`);
     const lines = [0, 10, 20].map(n => `<line class="grid" x1="44" x2="392" y1="${y(n)}" y2="${y(n)}"/><text class="tick" x="38" y="${y(n) + 4}" text-anchor="end">${n}</text>`);
     const ticks = [0, 1, 2, 3, 4, 5, 6].map(n => `<text class="tick" x="${x(n)}" y="197" text-anchor="middle">${n}</text>`);
     const below = scores.filter(s => s < k).length;
     study.querySelector('span').textContent = below;
     study.querySelector('svg').innerHTML = `${lines.join('')}${bars.filter(Boolean).join('')}${ticks.join('')}
-      <text class="tick" x="0" y="46">People</text>
+      <text class="tick" transform="translate(12 120) rotate(-90)" text-anchor="middle">Participants</text>
       <text class="tick" x="218" y="216" text-anchor="middle">Working memory capacity</text>
       <path class="you" d="M${x(k)},26V180"/>
       <path class="you range" d="M${x(low)},26H${x(high)}M${x(low)},22v8M${x(high)},22v8"/>
-      <text x="${x(k)}" y="14" text-anchor="${side}">You: ${k.toFixed(1)}</text>`;
+      <text x="${label}" y="14" text-anchor="middle">Your WM Capacity: ${k.toFixed(1)}</text>`;
     study.hidden = false;
   }
 
