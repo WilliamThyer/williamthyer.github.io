@@ -164,7 +164,8 @@
     study.querySelector('svg').innerHTML = `${lines.join('')}${bars.filter(Boolean).join('')}${ticks.join('')}
       <text class="tick" x="0" y="46">People</text>
       <text class="tick" x="218" y="216" text-anchor="middle">Working memory capacity</text>
-      <path class="you" d="M${x(k)},26V180M${x(low)},26H${x(high)}M${x(low)},22v8M${x(high)},22v8"/>
+      <path class="you" d="M${x(k)},26V180"/>
+      <path class="you range" d="M${x(low)},26H${x(high)}M${x(low)},22v8M${x(high)},22v8"/>
       <text x="${x(k)}" y="14" text-anchor="${side}">You: ${k.toFixed(1)}</text>`;
     study.hidden = false;
   }
