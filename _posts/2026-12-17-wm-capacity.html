@@ -30,10 +30,21 @@ tags:
 #board #panel div button { background: none; color: #000; padding: 0; text-decoration: underline; }
 @media (max-width: 30rem) { #board { aspect-ratio: 1; } }
 #status { min-height: 1.6em; text-align: center; color: var(--muted); }
+#study p { text-align: center; }
+#study svg { display: block; width: 100%; }
+#study text { fill: var(--text); font-size: 13px; }
+#study .tick { fill: var(--muted); font-size: 12px; }
+#study .grid { stroke: var(--line); stroke-width: 0.75; }
+#study rect { fill: var(--muted); opacity: 0.55; }
+#study .you { fill: none; stroke: var(--accent); stroke-width: 2.5; }
 </style>
 
 <div id="board" class="idle"><div id="panel"><noscript>This test needs JavaScript.</noscript></div></div>
 <p id="status" role="status"></p>
+<div id="study" hidden>
+<p>You scored higher than <span></span> of the 100 people in <a href="https://osf.io/yt2vq/">the original study</a>.</p>
+<svg viewBox="0 0 400 220" role="img" aria-label="Histogram of working memory capacity for the 100 people in the study, with your score marked"></svg>
+</div>
 
 <h2>Wait, isn't WM capacity 7±2?</h2>
 

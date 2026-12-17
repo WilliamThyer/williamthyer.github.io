@@ -4,9 +4,13 @@
   const STUDY_MS = 250, DELAY_MS = 1000, FEEDBACK_MS = 600, GAP_MS = 500;
   const COLORS = ['#ff0000', '#00ff00', '#0000ff', '#ff00ff', '#ffff00', '#00ffff', '#ff8000', '#ffffff', '#000000'];
 
+  // Correct answers out of 240 for the 100 people in Experiment 1, from https://osf.io/yt2vq/
+  const STUDY = [33, 33, 37, 47, 48, 65, 80, 85, 86, 91, 92, 93, 96, 99, 102, 109, 109, 112, 113, 115, 115, 117, 119, 120, 121, 122, 123, 124, 124, 124, 124, 125, 126, 128, 128, 129, 129, 129, 131, 132, 132, 133, 135, 138, 140, 140, 142, 143, 146, 147, 147, 148, 148, 148, 149, 151, 151, 151, 152, 155, 155, 156, 157, 157, 157, 158, 158, 159, 159, 160, 160, 162, 163, 163, 164, 165, 169, 170, 171, 172, 172, 172, 175, 175, 177, 180, 180, 182, 186, 190, 191, 192, 192, 193, 194, 195, 201, 213, 220, 222];
+
   const board = document.getElementById('board');
   const panel = document.getElementById('panel');
   const status = document.getElementById('status');
+  const study = document.getElementById('study');
 
   // Wait on animation frames, ending on the refresh closest to the requested time.
   const wait = ms => new Promise(done => {
@@ -133,6 +137,7 @@
     status.textContent = `You caught ${hits} of ${total} changes.`;
     const k = capacity(hits / total).toFixed(1);
     const [low, high] = range(hits, total);
+    compare(capacity(hits / total), low, high);
     const links = document.createElement('div');
     links.append(button('Copy my result', event => copy(k, event.target)), button('Start over', start));
     show(
@@ -142,6 +147,26 @@
       button(`Do ${TRIALS} more for a better estimate`, block),
       links
     );
+  }
+
+  // Histogram of everyone in the study, with the player's score and likely range on top.
+  function compare(k, low, high) {
+    const scores = STUDY.map(correct => capacity(correct / 240));
+    const bins = Array(12).fill(0);
+    scores.forEach(s => bins[Math.min(11, Math.floor(s * 2))]++);
+    const x = s => 44 + s * 58, y = people => 180 - people * 6;
+    const side = k < 0.5 ? 'start' : k > 5.5 ? 'end' : 'middle';
+    const bars = bins.map((people, i) => people && `<rect x="${x(i / 2) + 1}" y="${y(people)}" width="27" height="${people * 6}"><title>${people} ${people === 1 ? 'person' : 'people'} from ${(i / 2).toFixed(1)} to ${((i + 1) / 2).toFixed(1)}</title></rect>`);
+    const lines = [0, 10, 20].map(n => `<line class="grid" x1="44" x2="392" y1="${y(n)}" y2="${y(n)}"/><text class="tick" x="38" y="${y(n) + 4}" text-anchor="end">${n}</text>`);
+    const ticks = [0, 1, 2, 3, 4, 5, 6].map(n => `<text class="tick" x="${x(n)}" y="197" text-anchor="middle">${n}</text>`);
+    const below = scores.filter(s => s < k).length;
+    study.querySelector('span').textContent = below;
+    study.querySelector('svg').innerHTML = `${lines.join('')}${bars.filter(Boolean).join('')}${ticks.join('')}
+      <text class="tick" x="0" y="46">People</text>
+      <text class="tick" x="218" y="216" text-anchor="middle">Working memory capacity</text>
+      <path class="you" d="M${x(k)},26V180M${x(low)},26H${x(high)}M${x(low)},22v8M${x(high)},22v8"/>
+      <text x="${x(k)}" y="14" text-anchor="${side}">You: ${k.toFixed(1)}</text>`;
+    study.hidden = false;
   }
 
   async function copy(k, link) {
@@ -155,6 +180,7 @@
   }
 
   function clearBoard() {
+    study.hidden = true;
     panel.remove();
     board.classList.remove('idle');
   }
