@@ -17,6 +17,7 @@ I'm a senior data scientist at [DuckDuckGo](https://duckduckgo.com/), working re
 
 ## Projects
 
+- [The United States has Plenty of Room](/posts/2026/12/plenty-of-room/): an interactive map of how little land it takes to fit half the homes in the Lower 48.
 - [How many objects can you hold in working memory?](/posts/2026/12/wm-capacity/): a 2 minute game that measures your working memory.
 - [Calm Hands](/posts/2023/3/calm-hands/): a desktop app that uses computer vision to catch you biting your nails.
 - [Bike network analysis](/posts/2021/4/bike_networks/): maps that rank major US cities by their bike infrastructure.
