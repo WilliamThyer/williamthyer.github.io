@@ -1,8 +1,18 @@
 ---
-title: How many objects can you hold in working memory?
+title: "How many objects can you hold in working memory?"
+date: 2026-12-17
 description: A 2 minute test of your visual working memory.
-permalink: /wm_capacity/
+permalink: /posts/2026/12/wm-capacity/
+redirect_from: /wm_capacity/
+tags:
+  - working memory
+  - psychology
 ---
+
+<p>Working memory (WM) is the system that allows you to hold information in mind for a few seconds while you're using it. It has a <em>very</em> limited capacity: usually only 3-4 objects! And it's actually pretty easy to measure your own WM capacity.</p>
+
+<p>Below is a quick version of a task that's used to measure it. 6 colored squares appear for 250 milliseconds, then disappear for a second. When they come back, one of them has changed color. Your job is to click the square that changed. If you don't know, just guess (the scoring accounts for guesses). After 30 trials (~2 minutes) we can estimate your WM capacity. Or you can skip the task and just read on to learn more.</p>
+
 <style>
 #board { position: relative; aspect-ratio: 4 / 3; margin: 1rem 0; border-radius: 4px; background: #808080; }
 #board::after { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; color: #000; font-size: 1.5rem; pointer-events: none; }
@@ -21,12 +31,6 @@ permalink: /wm_capacity/
 @media (max-width: 30rem) { #board { aspect-ratio: 1; } }
 #status { min-height: 1.6em; text-align: center; color: var(--muted); }
 </style>
-
-<h1>How many objects can you hold in working memory?</h1>
-
-<p>Working memory (WM) is the system that allows you to hold information in mind for a few seconds while you're using it. It has a <em>very</em> limited capacity: usually only 3-4 objects! And it's actually pretty easy to measure your own WM capacity.</p>
-
-<p>Below is a quick version of a task that's used to measure it. 6 colored squares appear for 250 milliseconds, then disappear for a second. When they come back, one of them has changed color. Your job is to click the square that changed. If you don't know, just guess (the scoring accounts for guesses). After 30 trials (~2 minutes) we can estimate your WM capacity. Or you can skip the task and just read on to learn more.</p>
 
 <div id="board" class="idle"><div id="panel"><noscript>This test needs JavaScript.</noscript></div></div>
 <p id="status" role="status"></p>

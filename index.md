@@ -17,7 +17,7 @@ I'm a senior data scientist at [DuckDuckGo](https://duckduckgo.com/), working re
 
 ## Projects
 
-- [How many objects can you hold in working memory?](/wm_capacity/): a 2 minute game that measures your working memory.
+- [How many objects can you hold in working memory?](/posts/2026/12/wm-capacity/): a 2 minute game that measures your working memory.
 - [Calm Hands](/posts/2023/3/calm-hands/): a desktop app that uses computer vision to catch you biting your nails.
 - [Bike network analysis](/posts/2021/4/bike_networks/): maps that rank major US cities by their bike infrastructure.
 - [Decoding working memory from EEG](/files/Thyer_et_al_2022.pdf) (PDF): a paper in *Psychological Science* that uses ML to classify what people hold in mind.

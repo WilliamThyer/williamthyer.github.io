@@ -2,7 +2,12 @@
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
-<title>Redirecting</title>
+{% comment %} Name the post, so link previews of the short URL make sense. {% endcomment %}
+{% assign target = site.posts | where_exp: "post", "page.redirect.to contains post.url" | first %}
+<title>{{ target.title | default: "Redirecting" | escape }}</title>
+{% if target %}<meta property="og:title" content="{{ target.title | escape }}">
+{% if target.description %}<meta property="og:description" content="{{ target.description | escape }}">
+{% endif %}{% endif %}
 <link rel="canonical" href="{{ page.redirect.to }}">
 <meta http-equiv="refresh" content="0; url={{ page.redirect.to }}">
 <meta name="robots" content="noindex">
