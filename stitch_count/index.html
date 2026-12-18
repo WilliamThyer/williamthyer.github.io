@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Stitch Count</title>
+<script>
+  // Set the theme before first paint so a dark page never flashes white.
+  // The main script below owns the setting; this only applies it early.
+  (function () {
+    let theme = "system";
+    try { theme = JSON.parse(localStorage.getItem("stitchSettings")).theme || theme; } catch {}
+    const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
 <style>
   :root {
     color-scheme: light;
@@ -13,12 +23,22 @@
     --periwinkle: #8b88ea;
     --blue: #5a8ffb;
     --lavender: #ecebf8;
+    --ink: var(--brown);         /* text and rules */
+    --bg: #fff;
     --radius: 10px;              /* gentle rounding for buttons and the counter bar */
     --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
+  /* Dark theme: set on <html> by the script in <head> (Light / Dark / System setting) */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #efe7de;
+    --bg: #1f1b22;
+    --lavender: #2f2b42;
+  }
   html, body { margin: 0; min-height: 100%; }
+  html { background: var(--bg); }
   body {
-    font-family: var(--font); font-weight: 300; color: var(--brown); background: #fff;
+    font-family: var(--font); font-weight: 300; color: var(--ink); background: var(--bg);
     user-select: none; overflow-x: hidden;
   }
 
@@ -90,7 +110,7 @@
   #hold.row { height: 8px; }
   #hold.row #hold-fill {
     background: repeating-linear-gradient(-45deg,
-      var(--periwinkle) 0 8px, color-mix(in srgb, var(--periwinkle) 60%, #fff) 8px 16px);
+      var(--periwinkle) 0 8px, color-mix(in srgb, var(--periwinkle) 60%, var(--lavender)) 8px 16px);
     background-size: 22.6px 100%;
     animation: stripes 0.6s linear infinite;
   }
@@ -126,14 +146,14 @@
   #clear-rows {
     position: absolute; right: 0; bottom: 0.1em;
     font: inherit; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: lowercase;
-    background: none; border: 0; padding: 0; color: var(--brown); opacity: 0.5;
+    background: none; border: 0; padding: 0; color: var(--ink); opacity: 0.5;
     text-decoration: underline; cursor: pointer;
   }
   #clear-rows:hover { opacity: 0.85; }
   #rows {
     list-style: none; margin: 0; padding: 0;
     max-height: 11rem; overflow-y: auto;
-    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--brown) 40%, transparent) transparent;
+    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 40%, transparent) transparent;
   }
   #rows li {
     display: flex; align-items: baseline; gap: 1rem; padding: 0.45rem 0;
@@ -143,21 +163,21 @@
   /* An empty inline-block's baseline is its bottom edge, so the rule sits on the text baseline. */
   #rows li .leader {
     flex: 1; align-self: baseline; display: inline-block; height: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--brown) 55%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
   }
   #rows li .n { min-width: 3ch; text-align: right; }
 
   .hint { margin-top: 3rem; text-align: center; font-size: 0.85rem; opacity: 0.55; line-height: 1.5; }
   kbd {
     font: inherit; padding: 0.05em 0.4em; border-radius: 0.25em;
-    border: 1px solid color-mix(in srgb, var(--brown) 35%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
   }
 
   /* Setup overlay */
   #setup {
     position: fixed; inset: 0; z-index: 10; display: none;
     flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
-    background: #fff; text-align: center; padding: 2rem; box-sizing: border-box;
+    background: var(--bg); text-align: center; padding: 2rem; box-sizing: border-box;
   }
   #setup.open { display: flex; }
   #setup h2 { margin: 0; font-weight: 300; font-size: clamp(2rem, 5vw, 3rem); }
@@ -174,7 +194,7 @@
   #name-input {
     border-radius: var(--radius) var(--radius) 0 0;
     font: inherit; font-size: 1.3rem; padding: 0.7rem 1rem; width: min(20rem, 70vw); text-align: center;
-    border: 0; border-bottom: 2px solid var(--periwinkle); background: var(--lavender); color: var(--brown);
+    border: 0; border-bottom: 2px solid var(--periwinkle); background: var(--lavender); color: var(--ink);
     outline: none;
   }
   #stage-name .row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
@@ -184,6 +204,44 @@
     padding: 0.8rem 1.4rem; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.9rem;
   }
   #stage-name button[type="submit"] { background: var(--blue); }
+
+  /* Settings overlay: same full-screen sheet as setup, one centered column */
+  #settings {
+    position: fixed; inset: 0; z-index: 10; display: none; overflow-y: auto;
+    background: var(--bg); padding: clamp(2rem, 6vw, 4rem) 1.5rem; box-sizing: border-box;
+  }
+  #settings.open { display: block; }
+  #settings .panel { width: min(28rem, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 2.25rem; }
+  #settings h2 { margin: 0; text-align: center; font-weight: 300; font-size: clamp(2rem, 5vw, 3rem); }
+  #settings section { display: flex; flex-direction: column; gap: 0.9rem; }
+  #settings h3 {
+    margin: 0; font-weight: 400; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75;
+  }
+  #settings .line { display: flex; align-items: center; gap: 1rem; }
+  #settings .grow { flex: 1; min-width: 0; }
+  #input-name { font-size: 1.2rem; overflow-wrap: anywhere; }
+  #input-key { display: block; font-size: 0.85rem; opacity: 0.6; margin-top: 0.2rem; }
+  #settings .note { margin: 0; font-size: 0.85rem; opacity: 0.6; line-height: 1.5; }
+
+  .pill, .seg button {
+    font: inherit; font-weight: 400; border: 0; border-radius: var(--radius); cursor: pointer;
+    letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem;
+  }
+  .pill { color: #fff; background: var(--periwinkle); padding: 0.75rem 1.2rem; }
+  .pill.primary { background: var(--blue); align-self: center; padding: 0.85rem 2.5rem; }
+  .pill:hover, .seg button:hover { filter: brightness(1.06); }
+
+  /* Segmented choice: lilac track, the chosen option filled periwinkle */
+  .seg {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px;
+    padding: 4px; border-radius: var(--radius); background: var(--lavender);
+  }
+  .seg button { background: none; color: var(--ink); padding: 0.7rem 0.25rem; border-radius: calc(var(--radius) - 3px); }
+  .seg button[aria-pressed="true"] { background: var(--periwinkle); color: #fff; }
+
+  #volume { flex: 1; accent-color: var(--blue); height: 1.5rem; cursor: pointer; }
+  #volume:disabled { opacity: 0.4; cursor: default; }
+  #volume-out { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -208,7 +266,7 @@
     <div class="actions">
       <button id="reset">Reset</button>
       <button id="new-row">New Row</button>
-      <button id="change">Change Input</button>
+      <button id="open-settings">Settings</button>
     </div>
 
     <section id="history" aria-label="Previous rows">
@@ -239,10 +297,54 @@
     </form>
   </div>
 
+  <div id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="panel">
+      <h2 id="settings-title">Settings</h2>
+
+      <section aria-labelledby="h-input">
+        <h3 id="h-input">Input</h3>
+        <div class="line">
+          <div class="grow"><span id="input-name"></span><span id="input-key"></span></div>
+          <button class="pill" id="change">Change</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-sound">
+        <h3 id="h-sound">Sound</h3>
+        <div class="seg" id="sound-choice">
+          <button data-value="off">Off</button>
+          <button data-value="click">Click</button>
+          <button data-value="pop">Pop</button>
+          <button data-value="chime">Chime</button>
+        </div>
+        <div class="line">
+          <label for="volume">Volume</label>
+          <input type="range" id="volume" min="0" max="100" step="5">
+          <span id="volume-out"></span>
+        </div>
+        <p class="note">Undo plays a lower note and a new row plays two rising notes.
+          <span id="test-note">Press your input here to hear it.</span></p>
+      </section>
+
+      <section aria-labelledby="h-theme">
+        <h3 id="h-theme">Theme</h3>
+        <div class="seg" id="theme-choice">
+          <button data-value="light">Light</button>
+          <button data-value="dark">Dark</button>
+          <button data-value="system">System</button>
+        </div>
+      </section>
+
+      <button class="pill primary" id="close-settings">Done</button>
+    </div>
+  </div>
+
 <script>
   const COUNT_KEY = "stitchCount";
   const BINDING_KEY = "stitchBinding";
   const ROWS_KEY = "stitchRows";
+  const SETTINGS_KEY = "stitchSettings";   // also read by the theme script in <head>
+  const DEFAULT_SETTINGS = { sound: "click", volume: 70, theme: "system" };
   const HOLD_MS = 1000;            // hold at least this long, then release, to undo instead of count
   const ROW_MS = 3000;             // hold this long to start a new row
   const HOLD_BAR_DELAY_MS = 250;   // don't flash the bar on ordinary taps
@@ -261,8 +363,127 @@
   let count = parseInt(localStorage.getItem(COUNT_KEY), 10) || 0;
   let rows = loadRows();         // stitch counts of finished rows, oldest first
   let binding = loadBinding();   // { type: "key", code, key, ctrl, alt, shift, meta, name } | { type: "mouse", button, name }
+  let settings = loadSettings();
   let pending = null;            // binding captured during setup, awaiting a name
-  let stage = null;              // null | "capture" | "name"
+  let stage = null;              // null | "capture" | "name" | "settings"
+  let setupReturn = null;        // stage to go back to when setup ends (null or "settings")
+  const settingsEl = document.getElementById("settings");
+
+  function loadSettings() {
+    try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) }; }
+    catch { return { ...DEFAULT_SETTINGS }; }
+  }
+
+  function saveSettings(patch) {
+    settings = { ...settings, ...patch };
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    applyTheme();
+    renderSettings();
+  }
+
+  // ---------- theme ----------
+  const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme() {
+    const dark = settings.theme === "dark" || (settings.theme === "system" && darkQuery.matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }
+  darkQuery.addEventListener("change", applyTheme);
+
+  // ---------- sound ----------
+  // Sounds are made in the browser with Web Audio, so there are no files to load.
+  // Each voice plays one note at time t; pitch 1 is the normal note.
+  let audio = null, master = null;
+
+  function audioCtx() {
+    if (!audio) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audio = new AC();
+      master = audio.createGain();
+      // A limiter, so overlapping notes at full volume never clip.
+      const limiter = audio.createDynamicsCompressor();
+      limiter.threshold.value = -3; limiter.ratio.value = 20;
+      master.connect(limiter).connect(audio.destination);
+    }
+    if (audio.state === "suspended") audio.resume();
+    return audio;
+  }
+
+  function tone(ctx, t, { type = "sine", freq, endFreq, peak, dur }) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur * 0.6);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(master);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+
+  const VOICES = {
+    click(ctx, t, p) {            // a crisp tick: a burst of filtered noise over a tiny high note
+      const len = Math.floor(ctx.sampleRate * 0.03);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 4;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const band = ctx.createBiquadFilter();
+      band.type = "bandpass"; band.frequency.value = 3200 * p; band.Q.value = 2.5;
+      const g = ctx.createGain(); g.gain.value = 2.5;
+      src.connect(band).connect(g).connect(master);
+      src.start(t);
+      tone(ctx, t, { type: "triangle", freq: 1800 * p, peak: 0.5, dur: 0.04 });
+    },
+    pop(ctx, t, p) {              // a soft, round bloop that drops in pitch
+      tone(ctx, t, { freq: 640 * p, endFreq: 240 * p, peak: 0.9, dur: 0.16 });
+    },
+    chime(ctx, t, p) {            // a small bell: a pure note plus a quieter, inharmonic overtone
+      tone(ctx, t, { freq: 1046.5 * p, peak: 0.5, dur: 0.6 });
+      tone(ctx, t, { freq: 1046.5 * p * 2.76, peak: 0.12, dur: 0.25 });
+    },
+  };
+
+  // [delay in seconds, pitch] per note. Undo is a fifth lower; a new row rises a fifth.
+  const ACTION_NOTES = { add: [[0, 1]], undo: [[0, 2 / 3]], row: [[0, 1], [0.13, 3 / 2]] };
+
+  function play(action) {
+    const voice = VOICES[settings.sound];
+    if (!voice || settings.volume <= 0) return;
+    const ctx = audioCtx();
+    if (!ctx) return;
+    master.gain.value = (settings.volume / 100) ** 2;   // squared, so the slider feels even
+    const now = ctx.currentTime + 0.005;
+    for (const [delay, pitch] of ACTION_NOTES[action]) voice(ctx, now + delay, pitch);
+  }
+
+  // ---------- settings screen ----------
+  function renderSettings() {
+    for (const [id, value] of [["sound-choice", settings.sound], ["theme-choice", settings.theme]]) {
+      document.querySelectorAll(`#${id} button`).forEach((b) => b.setAttribute("aria-pressed", b.dataset.value === value));
+    }
+    const vol = document.getElementById("volume");
+    vol.value = settings.volume;
+    vol.disabled = settings.sound === "off";
+    document.getElementById("volume-out").textContent = `${settings.volume}%`;
+    document.getElementById("test-note").style.display = settings.sound === "off" || !binding ? "none" : "";
+    document.getElementById("input-name").textContent = displayName(binding);
+    document.getElementById("input-key").textContent = binding && binding.name ? describe(binding) : "";
+  }
+
+  function onChoice(id, fn) {
+    document.getElementById(id).addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      b.blur();
+      fn(b.dataset.value);
+    });
+  }
+  onChoice("sound-choice", (sound) => { saveSettings({ sound }); play("add"); });
+  onChoice("theme-choice", (theme) => saveSettings({ theme }));
+  document.getElementById("volume").addEventListener("input", (e) => saveSettings({ volume: Number(e.target.value) }));
+  document.getElementById("volume").addEventListener("change", () => play("add"));   // preview on release
 
   function loadRows() {
     try {
@@ -355,11 +576,11 @@
     setTimeout(() => countEl.classList.remove("bump"), 80);
   }
 
-  function increment() { count++; render(); bump(); }
+  function increment() { count++; render(); bump(); play("add"); }
   function undo() {
-    if (count > 0) { count--; render(); bump(); }
+    if (count > 0) { count--; render(); bump(); play("undo"); }
     // Undo on an empty row reopens the previous row (fixes an accidental "New row").
-    else if (rows.length) { count = rows.pop(); render(); renderRows(); bump(); }
+    else if (rows.length) { count = rows.pop(); render(); renderRows(); bump(); play("undo"); }
   }
   function reset() { if (count === 0 || confirm(`Reset this row's ${count} stitches to 0?`)) { count = 0; render(); } }
 
@@ -367,7 +588,7 @@
     if (count === 0) return;
     rows.push(count);
     count = 0;
-    render(); renderRows(); bump();
+    render(); renderRows(); bump(); play("row");
   }
 
   function clearRows() {
@@ -390,6 +611,7 @@
 
   function pressStart() {
     if (hold) return;
+    if (settings.sound !== "off") audioCtx();   // wake audio now, so the release sounds without delay
     hold = { phase: "tap", timers: [] };
     hold.timers.push(
       setTimeout(() => {                                   // phase 1: undo bar
@@ -443,8 +665,9 @@
   }
 
   // ---------- setup ----------
-  function openSetup() {
+  function openSetup(returnTo = null) {
     pressCancel();
+    setupReturn = returnTo;
     pending = null;
     setStage("capture");
     document.getElementById("setup-cancel-hint").style.display = binding ? "" : "none";
@@ -470,17 +693,20 @@
     saveBinding({ ...pending, name: name || null });
     pending = null;
     nameInput.blur();
-    setStage(null);
+    setStage(setupReturn);
   }
 
   function setStage(s) {
     stage = s;
-    setupEl.classList.toggle("open", !!s);
-    if (s) setupEl.dataset.stage = s; else delete setupEl.dataset.stage;
+    const inSetup = s === "capture" || s === "name";
+    setupEl.classList.toggle("open", inSetup);
+    if (inSetup) setupEl.dataset.stage = s; else delete setupEl.dataset.stage;
+    settingsEl.classList.toggle("open", s === "settings");
+    if (s === "settings") renderSettings();
   }
 
   document.getElementById("stage-name").addEventListener("submit", (e) => { e.preventDefault(); finishSetup(); });
-  document.getElementById("retry").addEventListener("click", () => setTimeout(openSetup, 0));
+  document.getElementById("retry").addEventListener("click", () => setTimeout(() => openSetup(setupReturn), 0));
 
   // ---------- input handling ----------
   document.addEventListener("keydown", (e) => {
@@ -492,8 +718,15 @@
     if (stage === "capture") {
       e.preventDefault();
       if (e.repeat) return;
-      if (e.code === "Escape" && binding) { setStage(null); return; }
+      if (e.code === "Escape" && binding) { setStage(setupReturn); return; }
       captured(keyBindingFrom(e));
+      return;
+    }
+
+    if (stage === "settings") {
+      if (e.key === "Escape") { e.preventDefault(); setStage(null); return; }
+      // The input never counts here; it plays the stitch sound so you can test the volume.
+      if (matchesKeyDown(e)) { e.preventDefault(); if (!e.repeat) play("add"); }
       return;
     }
 
@@ -502,13 +735,20 @@
   });
 
   document.addEventListener("keyup", (e) => {
-    if (!stage && matchesKeyUp(e)) { e.preventDefault(); pressEnd(); }
+    // In settings too, so a mapped Space doesn't press whichever button has focus.
+    if ((!stage || stage === "settings") && matchesKeyUp(e)) { e.preventDefault(); if (!stage) pressEnd(); }
   });
 
   document.addEventListener("mousedown", (e) => {
     if (stage === "capture") {
       e.preventDefault();
       captured({ type: "mouse", button: e.button });
+      return;
+    }
+    if (stage === "settings" && binding && binding.type === "mouse" && e.button === binding.button
+        && !e.target.closest("button, input, label")) {
+      e.preventDefault();
+      play("add");    // test the sound, as with a mapped key
       return;
     }
     if (stage) return;
@@ -545,7 +785,9 @@
   onButton("new-row", newRow);
   onButton("clear-rows", clearRows);
   // Open setup after this click finishes so the click itself isn't captured as the input.
-  onButton("change", () => setTimeout(openSetup, 0));
+  onButton("change", () => setTimeout(() => openSetup("settings"), 0));
+  onButton("open-settings", () => { pressCancel(); setStage("settings"); });
+  onButton("close-settings", () => setStage(null));
 
   render();
   renderRows();
