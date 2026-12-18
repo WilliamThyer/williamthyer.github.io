@@ -23,5 +23,8 @@ defaults:
     values: { layout: post }
   - scope: { path: "", type: pages }
     values: { layout: default }
+  # Hidden standalone tool: served as-is, kept out of the sitemap.
+  - scope: { path: "stitch_count" }
+    values: { sitemap: false }
 
 exclude: [Gemfile, Gemfile.lock, LICENSE, README.md, vendor]

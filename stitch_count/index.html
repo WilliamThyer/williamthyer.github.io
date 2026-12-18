@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stitch Count</title>
+<style>
+  :root {
+    color-scheme: light;
+    --brown: #574639;
+    --lime: #c6cc14;
+    --periwinkle: #8b88ea;
+    --blue: #5a8ffb;
+    --lavender: #ecebf8;
+    --radius: 10px;              /* gentle rounding for buttons and the counter bar */
+    --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--font); font-weight: 300; color: var(--brown); background: #fff;
+    user-select: none; overflow-x: hidden;
+  }
+
+  /* Decorative starfish, top-left */
+  .stars {
+    position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none;
+    width: clamp(130px, 25vw, 500px);
+  }
+
+  main {
+    position: relative; z-index: 1;
+    width: min(640px, 88vw); margin: 0 auto;
+    padding: clamp(2rem, 6vw, 5.5rem) 0 2rem;
+    display: flex; flex-direction: column;
+  }
+
+  /* One centered column; every block below shares the same left/right edges. */
+  h1 {
+    margin: 0 0 clamp(2.5rem, 7vw, 5.5rem); text-align: center;
+    font-weight: 300; font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: 1; letter-spacing: 0.01em;
+  }
+
+  /* Narrow screens: shrink the starfish and start the content below them */
+  @media (max-width: 700px) {
+    .stars { width: 26vw; }
+    main { padding-top: calc(26vw + 0.75rem); }
+    .actions button { letter-spacing: 0.06em; }
+  }
+
+  #row-label {
+    text-align: center; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  /* Counter: blue squares and the lilac strip form one flush, equal-height bar */
+  .counter {
+    border-radius: var(--radius); overflow: hidden;
+    --bar-h: clamp(4.5rem, 12vw, 7.5rem);
+    position: relative; display: grid; grid-template-columns: var(--bar-h) minmax(0, 1fr) var(--bar-h);
+    height: var(--bar-h); background: var(--lavender);
+    margin-bottom: 1.25rem;
+  }
+  .square {
+    width: 100%; height: 100%; border: 0; border-radius: 0;
+    background: var(--blue); color: #f4f3ff; cursor: pointer; padding: 0;
+    display: grid; place-items: center;
+  }
+  .square:hover { filter: brightness(1.06); }
+  .square:active { filter: brightness(0.94); }
+  .square svg { width: 38%; }
+  #count {
+    display: flex; align-items: center; justify-content: center;
+    font-size: calc(var(--bar-h) * 0.62); line-height: 1;
+    text-box: trim-both cap alphabetic;   /* center the digits optically, not by line box */
+    font-variant-numeric: tabular-nums; transition: transform 80ms ease-out;
+  }
+  #count.bump { transform: scale(1.08); }
+
+  /* Long-press progress along the bottom of the lilac strip.
+     Phase 1 (undo): a solid blue bar fills. Phase 2 (new row): a thicker,
+     moving-striped periwinkle bar fills, with a label above it. */
+  #hold {
+    position: absolute; left: var(--bar-h); right: var(--bar-h); bottom: 0; height: 4px;
+    opacity: 0; transition: opacity 150ms, height 200ms ease-out;
+  }
+  #hold.show { opacity: 1; }
+  #hold-fill { height: 100%; width: 0; background: var(--blue); }
+  #hold-fill.run { width: 100%; transition: width var(--fill-ms) linear; }
+  #hold.row { height: 8px; }
+  #hold.row #hold-fill {
+    background: repeating-linear-gradient(-45deg,
+      var(--periwinkle) 0 8px, color-mix(in srgb, var(--periwinkle) 60%, #fff) 8px 16px);
+    background-size: 22.6px 100%;
+    animation: stripes 0.6s linear infinite;
+  }
+  @keyframes stripes { to { background-position: 22.6px 0; } }
+  #hold-label {
+    position: absolute; left: var(--bar-h); right: var(--bar-h); bottom: 14px;
+    text-align: center; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0; transform: translateY(4px); transition: opacity 150ms, transform 150ms;
+    pointer-events: none;
+  }
+  #hold-label.show { opacity: 0.75; transform: none; }
+  .counter.flash { animation: flash 450ms ease-out; }
+  @keyframes flash { from { background: color-mix(in srgb, var(--periwinkle) 45%, var(--lavender)); } }
+
+  .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .actions button {
+    font: inherit; font-weight: 400; color: #fff; background: var(--periwinkle);
+    border: 0; border-radius: var(--radius); cursor: pointer;
+    height: clamp(3.25rem, 7vw, 4.25rem); padding: 0 0.5rem;
+    letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2;
+    font-size: clamp(0.8rem, 1.8vw, 1.05rem);
+  }
+  .actions button:hover:not(:disabled) { filter: brightness(1.06); }
+  .actions button:disabled { opacity: 0.45; cursor: default; }
+
+  /* Previous rows: centered under the counter */
+  #history { display: none; margin: 3rem auto 0; width: min(100%, 26rem); }
+  #history.has-rows { display: block; }
+  #history header {
+    position: relative; text-align: center;
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 1rem; margin-bottom: 1rem;
+  }
+  #clear-rows {
+    position: absolute; right: 0; bottom: 0.1em;
+    font: inherit; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: lowercase;
+    background: none; border: 0; padding: 0; color: var(--brown); opacity: 0.5;
+    text-decoration: underline; cursor: pointer;
+  }
+  #clear-rows:hover { opacity: 0.85; }
+  #rows {
+    list-style: none; margin: 0; padding: 0;
+    max-height: 11rem; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--brown) 40%, transparent) transparent;
+  }
+  #rows li {
+    display: flex; align-items: baseline; gap: 1rem; padding: 0.45rem 0;
+    font-size: 1.15rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+  }
+  #rows li .label { text-transform: uppercase; white-space: nowrap; min-width: 4.6em; }
+  /* An empty inline-block's baseline is its bottom edge, so the rule sits on the text baseline. */
+  #rows li .leader {
+    flex: 1; align-self: baseline; display: inline-block; height: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--brown) 55%, transparent);
+  }
+  #rows li .n { min-width: 3ch; text-align: right; }
+
+  .hint { margin-top: 3rem; text-align: center; font-size: 0.85rem; opacity: 0.55; line-height: 1.5; }
+  kbd {
+    font: inherit; padding: 0.05em 0.4em; border-radius: 0.25em;
+    border: 1px solid color-mix(in srgb, var(--brown) 35%, transparent);
+  }
+
+  /* Setup overlay */
+  #setup {
+    position: fixed; inset: 0; z-index: 10; display: none;
+    flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+    background: #fff; text-align: center; padding: 2rem; box-sizing: border-box;
+  }
+  #setup.open { display: flex; }
+  #setup h2 { margin: 0; font-weight: 300; font-size: clamp(2rem, 5vw, 3rem); }
+  #setup p { margin: 0; max-width: 32rem; line-height: 1.5; opacity: 0.8; }
+  #setup .listening {
+    border-radius: var(--radius);
+    font-size: 1.3rem; padding: 1.5rem 2.5rem; background: var(--lavender);
+    border: 2px dashed var(--periwinkle); animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { border-color: transparent; } }
+  .stage { display: none; flex-direction: column; align-items: center; gap: 1.5rem; }
+  #setup[data-stage="capture"] #stage-capture,
+  #setup[data-stage="name"] #stage-name { display: flex; }
+  #name-input {
+    border-radius: var(--radius) var(--radius) 0 0;
+    font: inherit; font-size: 1.3rem; padding: 0.7rem 1rem; width: min(20rem, 70vw); text-align: center;
+    border: 0; border-bottom: 2px solid var(--periwinkle); background: var(--lavender); color: var(--brown);
+    outline: none;
+  }
+  #stage-name .row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  #stage-name button {
+    border-radius: var(--radius);
+    font: inherit; font-weight: 400; color: #fff; background: var(--periwinkle); border: 0; cursor: pointer;
+    padding: 0.8rem 1.4rem; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.9rem;
+  }
+  #stage-name button[type="submit"] { background: var(--blue); }
+</style>
+</head>
+<body>
+  <img class="stars" src="assets/starfish.png" alt="" aria-hidden="true">
+
+  <main>
+    <h1>stitch counter</h1>
+
+    <div id="row-label">Row 1</div>
+    <div class="counter">
+      <button class="square" id="undo" aria-label="Remove a stitch">
+        <svg viewBox="0 0 40 40"><path d="M7 20 H33" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <div id="count" aria-live="polite">0</div>
+      <button class="square" id="add" aria-label="Add a stitch">
+        <svg viewBox="0 0 40 40"><path d="M7 20 H33 M20 7 V33" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <div id="hold-label"></div>
+      <div id="hold"><div id="hold-fill"></div></div>
+    </div>
+
+    <div class="actions">
+      <button id="reset">Reset</button>
+      <button id="new-row">New Row</button>
+      <button id="change">Change Input</button>
+    </div>
+
+    <section id="history" aria-label="Previous rows">
+      <header><span>Previous rows</span><button id="clear-rows">clear</button></header>
+      <ol id="rows"></ol>
+    </section>
+
+    <div class="hint" id="hint"></div>
+  </main>
+
+  <div id="setup" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <h2 id="setup-title">Set up your counter</h2>
+
+    <div class="stage" id="stage-capture">
+      <p>Press your foot pedal now, or any keyboard key or mouse button you want to use.
+         Tap to add a stitch; hold for 1 second to undo one; hold for 3 seconds to start a new row.</p>
+      <div class="listening">Waiting for input…</div>
+      <p id="setup-cancel-hint">Press <kbd>Esc</kbd> to cancel.</p>
+    </div>
+
+    <form class="stage" id="stage-name">
+      <p>Got it: <kbd id="captured"></kbd>. What would you like to call this input?</p>
+      <input id="name-input" maxlength="40" placeholder="e.g. Foot pedal" autocomplete="off">
+      <div class="row">
+        <button type="button" id="retry">Try a different input</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+
+<script>
+  const COUNT_KEY = "stitchCount";
+  const BINDING_KEY = "stitchBinding";
+  const ROWS_KEY = "stitchRows";
+  const HOLD_MS = 1000;            // hold at least this long, then release, to undo instead of count
+  const ROW_MS = 3000;             // hold this long to start a new row
+  const HOLD_BAR_DELAY_MS = 250;   // don't flash the bar on ordinary taps
+  const MODIFIER_CODES = ["ShiftLeft","ShiftRight","ControlLeft","ControlRight","AltLeft","AltRight","MetaLeft","MetaRight"];
+  const MOUSE_NAMES = ["Left click", "Middle click", "Right click", "Back button", "Forward button"];
+
+  const countEl = document.getElementById("count");
+  const hintEl = document.getElementById("hint");
+  const setupEl = document.getElementById("setup");
+  const holdEl = document.getElementById("hold");
+  const holdFill = document.getElementById("hold-fill");
+  const nameInput = document.getElementById("name-input");
+  const holdLabel = document.getElementById("hold-label");
+  const counterEl = document.querySelector(".counter");
+
+  let count = parseInt(localStorage.getItem(COUNT_KEY), 10) || 0;
+  let rows = loadRows();         // stitch counts of finished rows, oldest first
+  let binding = loadBinding();   // { type: "key", code, key, ctrl, alt, shift, meta, name } | { type: "mouse", button, name }
+  let pending = null;            // binding captured during setup, awaiting a name
+  let stage = null;              // null | "capture" | "name"
+
+  function loadRows() {
+    try {
+      const r = JSON.parse(localStorage.getItem(ROWS_KEY));
+      return Array.isArray(r) ? r.filter(Number.isFinite) : [];
+    } catch { return []; }
+  }
+
+  // ---------- binding ----------
+  function loadBinding() {
+    try { return JSON.parse(localStorage.getItem(BINDING_KEY)); } catch { return null; }
+  }
+
+  function saveBinding(b) {
+    binding = b;
+    localStorage.setItem(BINDING_KEY, JSON.stringify(b));
+    renderHint();
+  }
+
+  function keyBindingFrom(e) {
+    const isModifier = MODIFIER_CODES.includes(e.code);
+    return {
+      type: "key", code: e.code, key: e.key,
+      // A bare modifier (e.g. pedal sends Shift) shouldn't also require itself as a modifier.
+      ctrl: !isModifier && e.ctrlKey, alt: !isModifier && e.altKey,
+      shift: !isModifier && e.shiftKey, meta: !isModifier && e.metaKey,
+    };
+  }
+
+  function matchesKeyDown(e) {
+    if (!binding || binding.type !== "key") return false;
+    const sameKey = e.code ? e.code === binding.code : e.key === binding.key;
+    if (!sameKey) return false;
+    if (MODIFIER_CODES.includes(binding.code)) return true;
+    return e.ctrlKey === binding.ctrl && e.altKey === binding.alt &&
+           e.shiftKey === binding.shift && e.metaKey === binding.meta;
+  }
+
+  // Release only needs the same physical key: modifiers may already be let go.
+  function matchesKeyUp(e) {
+    return binding && binding.type === "key" && (e.code ? e.code === binding.code : e.key === binding.key);
+  }
+
+  function describe(b) {
+    if (!b) return "nothing";
+    if (b.type === "mouse") return MOUSE_NAMES[b.button] || `Mouse button ${b.button}`;
+    const mods = [b.ctrl && "Ctrl", b.alt && "Alt", b.shift && "Shift", b.meta && "Cmd"].filter(Boolean);
+    let name = b.key === " " ? "Space" : b.key;
+    if (!name || name === "Unidentified" || name === "Dead") name = b.code;
+    if (name.length === 1) name = name.toUpperCase();
+    return [...mods, name].join(" + ");
+  }
+
+  const displayName = (b) => (b && b.name) || describe(b);
+
+  // ---------- counter ----------
+  function render() {
+    countEl.textContent = count;
+    localStorage.setItem(COUNT_KEY, count);
+    localStorage.setItem(ROWS_KEY, JSON.stringify(rows));
+    document.getElementById("row-label").textContent = `Row ${rows.length + 1}`;
+    document.getElementById("new-row").disabled = count === 0;
+  }
+
+  function renderRows() {
+    const list = document.getElementById("rows");
+    // Newest row first, like the mockup.
+    list.innerHTML = rows.map((n, i) =>
+      `<li><span class="label">Row ${i + 1}</span><span class="leader"></span><span class="n">${n}</span></li>`
+    ).reverse().join("");
+    document.getElementById("history").classList.toggle("has-rows", rows.length > 0);
+    list.scrollTop = 0;
+  }
+
+  function renderHint() {
+    const name = escapeHtml(displayName(binding));
+    const backspace = binding && binding.type === "key" && binding.code === "Backspace"
+      ? "" : " or press <kbd>Backspace</kbd>";
+    hintEl.innerHTML = `Tap <kbd>${name}</kbd> to add a stitch · hold ${HOLD_MS / 1000} s${backspace} to undo · hold ${ROW_MS / 1000} s for a new row · keep this tab focused`;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+
+  function bump() {
+    countEl.classList.remove("bump");
+    void countEl.offsetWidth;          // restart the animation
+    countEl.classList.add("bump");
+    setTimeout(() => countEl.classList.remove("bump"), 80);
+  }
+
+  function increment() { count++; render(); bump(); }
+  function undo() {
+    if (count > 0) { count--; render(); bump(); }
+    // Undo on an empty row reopens the previous row (fixes an accidental "New row").
+    else if (rows.length) { count = rows.pop(); render(); renderRows(); bump(); }
+  }
+  function reset() { if (count === 0 || confirm(`Reset this row's ${count} stitches to 0?`)) { count = 0; render(); } }
+
+  function newRow() {
+    if (count === 0) return;
+    rows.push(count);
+    count = 0;
+    render(); renderRows(); bump();
+  }
+
+  function clearRows() {
+    if (!confirm(`Clear all ${rows.length} previous rows? The current row's count is kept.`)) return;
+    rows = [];
+    render(); renderRows();
+  }
+
+  // ---------- tap vs. long press ----------
+  // Released before HOLD_MS: +1. Released between HOLD_MS and ROW_MS: undo.
+  // Still held at ROW_MS: new row fires right away (and the release is ignored).
+  let hold = null;   // { phase: "tap" | "undo" | "done", timers: [] }
+
+  function fillBar(ms) {
+    holdFill.classList.remove("run");
+    holdFill.style.setProperty("--fill-ms", `${ms}ms`);
+    void holdFill.offsetWidth;          // restart from empty
+    holdFill.classList.add("run");
+  }
+
+  function pressStart() {
+    if (hold) return;
+    hold = { phase: "tap", timers: [] };
+    hold.timers.push(
+      setTimeout(() => {                                   // phase 1: undo bar
+        holdEl.classList.add("show");
+        fillBar(HOLD_MS - HOLD_BAR_DELAY_MS);
+      }, HOLD_BAR_DELAY_MS),
+      setTimeout(() => {                                   // phase 2: new-row bar
+        hold.phase = "undo";
+        holdLabel.classList.add("show");
+        if (count === 0) {                                 // nothing to save as a row
+          holdEl.classList.remove("show");
+          holdLabel.textContent = "Release to undo";
+          return;
+        }
+        holdEl.classList.add("row");
+        holdLabel.textContent = "Release to undo · keep holding for new row";
+        fillBar(ROW_MS - HOLD_MS);
+      }, HOLD_MS),
+      setTimeout(() => {                                   // done: new row
+        hold.phase = "done";
+        hideHoldBar();
+        if (count > 0) {
+          newRow();
+          counterEl.classList.remove("flash");
+          void counterEl.offsetWidth;
+          counterEl.classList.add("flash");
+        }
+      }, ROW_MS),
+    );
+  }
+
+  function pressEnd() {
+    if (!hold) return;
+    const phase = hold.phase;
+    pressCancel();
+    if (phase === "tap") increment();
+    else if (phase === "undo") undo();
+  }
+
+  function pressCancel() {   // e.g. window lost focus mid-press: do nothing
+    if (!hold) return;
+    hold.timers.forEach(clearTimeout);
+    hold = null;
+    hideHoldBar();
+  }
+
+  function hideHoldBar() {
+    holdEl.classList.remove("show", "row");
+    holdFill.classList.remove("run");
+    holdLabel.classList.remove("show");
+  }
+
+  // ---------- setup ----------
+  function openSetup() {
+    pressCancel();
+    pending = null;
+    setStage("capture");
+    document.getElementById("setup-cancel-hint").style.display = binding ? "" : "none";
+  }
+
+  function captured(b) {
+    pending = b;
+    document.getElementById("captured").textContent = describe(b);
+    nameInput.value = binding && sameInput(binding, b) && binding.name ? binding.name : "";
+    nameInput.placeholder = describe(b);
+    setStage("name");
+    // Wait for the capturing key/click to finish so it isn't typed into the field.
+    setTimeout(() => nameInput.focus(), 150);
+  }
+
+  function sameInput(a, b) {
+    return a.type === b.type && (a.type === "mouse" ? a.button === b.button : a.code === b.code);
+  }
+
+  function finishSetup() {
+    if (!pending) return;
+    const name = nameInput.value.trim();
+    saveBinding({ ...pending, name: name || null });
+    pending = null;
+    nameInput.blur();
+    setStage(null);
+  }
+
+  function setStage(s) {
+    stage = s;
+    setupEl.classList.toggle("open", !!s);
+    if (s) setupEl.dataset.stage = s; else delete setupEl.dataset.stage;
+  }
+
+  document.getElementById("stage-name").addEventListener("submit", (e) => { e.preventDefault(); finishSetup(); });
+  document.getElementById("retry").addEventListener("click", () => setTimeout(openSetup, 0));
+
+  // ---------- input handling ----------
+  document.addEventListener("keydown", (e) => {
+    if (stage === "name") {
+      if (e.key === "Escape") { e.preventDefault(); nameInput.value = ""; finishSetup(); }
+      return;   // let typing go into the name field
+    }
+
+    if (stage === "capture") {
+      e.preventDefault();
+      if (e.repeat) return;
+      if (e.code === "Escape" && binding) { setStage(null); return; }
+      captured(keyBindingFrom(e));
+      return;
+    }
+
+    if (matchesKeyDown(e)) { e.preventDefault(); if (!e.repeat) pressStart(); return; }
+    if (e.key === "Backspace" && !e.repeat) { e.preventDefault(); undo(); }
+  });
+
+  document.addEventListener("keyup", (e) => {
+    if (!stage && matchesKeyUp(e)) { e.preventDefault(); pressEnd(); }
+  });
+
+  document.addEventListener("mousedown", (e) => {
+    if (stage === "capture") {
+      e.preventDefault();
+      captured({ type: "mouse", button: e.button });
+      return;
+    }
+    if (stage) return;
+    // Clicks on the page's own buttons operate the buttons, never count.
+    if (e.target.closest("button, #history")) return;
+    if (binding && binding.type === "mouse" && e.button === binding.button) {
+      e.preventDefault();
+      pressStart();
+    }
+  });
+
+  document.addEventListener("mouseup", (e) => {
+    const mapped = binding && binding.type === "mouse" && e.button === binding.button;
+    // Keep side buttons from navigating back/forward.
+    if (stage === "capture" || (mapped && e.button >= 3)) e.preventDefault();
+    if (!stage && mapped) pressEnd();
+  });
+
+  // Keep a mapped right click from opening the menu.
+  document.addEventListener("contextmenu", (e) => {
+    if (stage === "capture" || (binding && binding.type === "mouse" && binding.button === 2)) e.preventDefault();
+  });
+
+  // If focus leaves mid-press we never see the release, so drop the press.
+  window.addEventListener("blur", pressCancel);
+
+  // Blur buttons after clicking so a key press never activates a focused button.
+  function onButton(id, fn) {
+    document.getElementById(id).addEventListener("click", (e) => { e.currentTarget.blur(); fn(); });
+  }
+  onButton("add", increment);
+  onButton("undo", undo);
+  onButton("reset", reset);
+  onButton("new-row", newRow);
+  onButton("clear-rows", clearRows);
+  // Open setup after this click finishes so the click itself isn't captured as the input.
+  onButton("change", () => setTimeout(openSetup, 0));
+
+  render();
+  renderRows();
+  renderHint();
+  if (!binding) openSetup();
+</script>
+</body>
+</html>
